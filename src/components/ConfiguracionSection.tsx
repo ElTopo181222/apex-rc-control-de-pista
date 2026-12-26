@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Trash2, Edit3, DollarSign, Car as CarIcon, Volume2, Save, RotateCcw, Download, Upload, CheckCircle2, Wrench, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { Car, PricingConfig, OperatorSettings, PromoPackage } from '../types';
 import { desktop, BackupStatus } from '../utils/desktop';
+import { BLOCK_MINUTES, getAutoPerMinute, getPerMinute } from '../utils/pricing';
 import { PromosEditor } from './PromosEditor';
 import { playRaceFinishAlarm } from '../utils/audio';
 import { exportBackupJSON, restoreBackupJSON, resetAllData, formatCurrency } from '../utils/storage';
@@ -309,7 +310,7 @@ export const ConfiguracionSection: React.FC<ConfiguracionSectionProps> = ({
               Tarifario de Bloques de Tiempo
             </h3>
             <p className="text-xs text-pit-muted">
-              Ajustá los precios para los turnos estándar de 15, 30, 45 y 60 minutos.
+              Al agregar tiempo se cobra la diferencia con el tiempo total. Poné 0 en los que no se ofrecen.
             </p>
           </div>
           {pricingSaved && (
@@ -322,93 +323,57 @@ export const ConfiguracionSection: React.FC<ConfiguracionSectionProps> = ({
 
         <form onSubmit={handleSavePricing} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {/* 15 min */}
-            <div className="p-4 bg-pit-page border border-pit-line rounded-xl space-y-2">
-              <span className="text-xs uppercase font-bold text-pit-muted block">
-                Turno 15 Minutos
-              </span>
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-pit-muted font-mono-telemetry">$</span>
-                <input
-                  type="number"
-                  min={0}
-                  step={100}
-                  value={localPricing[15]}
-                  onChange={(e) => setLocalPricing({ ...localPricing, 15: parseInt(e.target.value, 10) || 0 })}
-                  className="w-full pl-8 pr-3 py-2 bg-pit-card border border-pit-line-strong rounded-lg text-pit-strong font-mono-telemetry font-bold text-base focus:outline-none focus:border-pit-accent"
-                />
-              </div>
-            </div>
-
-            {/* 30 min */}
-            <div className="p-4 bg-pit-page border border-pit-line rounded-xl space-y-2">
-              <span className="text-xs uppercase font-bold text-pit-muted block">
-                Turno 30 Minutos (Popular)
-              </span>
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-pit-muted font-mono-telemetry">$</span>
-                <input
-                  type="number"
-                  min={0}
-                  step={100}
-                  value={localPricing[30]}
-                  onChange={(e) => setLocalPricing({ ...localPricing, 30: parseInt(e.target.value, 10) || 0 })}
-                  className="w-full pl-8 pr-3 py-2 bg-pit-card border border-pit-line-strong rounded-lg text-pit-strong font-mono-telemetry font-bold text-base focus:outline-none focus:border-pit-accent"
-                />
-              </div>
-            </div>
-
-            {/* 45 min */}
-            <div className="p-4 bg-pit-page border border-pit-line rounded-xl space-y-2">
-              <span className="text-xs uppercase font-bold text-pit-muted block">
-                Turno 45 Minutos
-              </span>
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-pit-muted font-mono-telemetry">$</span>
-                <input
-                  type="number"
-                  min={0}
-                  step={100}
-                  value={localPricing[45]}
-                  onChange={(e) => setLocalPricing({ ...localPricing, 45: parseInt(e.target.value, 10) || 0 })}
-                  className="w-full pl-8 pr-3 py-2 bg-pit-card border border-pit-line-strong rounded-lg text-pit-strong font-mono-telemetry font-bold text-base focus:outline-none focus:border-pit-accent"
-                />
-              </div>
-            </div>
-
-            {/* 60 min */}
-            <div className="p-4 bg-pit-page border border-pit-line rounded-xl space-y-2">
-              <span className="text-xs uppercase font-bold text-pit-muted block">
-                Turno 1 Hora (60 Minutos)
-              </span>
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-pit-muted font-mono-telemetry">$</span>
-                <input
-                  type="number"
-                  min={0}
-                  step={100}
-                  value={localPricing[60]}
-                  onChange={(e) => setLocalPricing({ ...localPricing, 60: parseInt(e.target.value, 10) || 0 })}
-                  className="w-full pl-8 pr-3 py-2 bg-pit-card border border-pit-line-strong rounded-lg text-pit-strong font-mono-telemetry font-bold text-base focus:outline-none focus:border-pit-accent"
-                />
-              </div>
-            </div>
+            {BLOCK_MINUTES.map((minutes) => (
+              <label key={minutes} className="p-4 bg-pit-page border border-pit-line rounded-xl space-y-2 block">
+                <span className="text-xs uppercase font-bold text-pit-muted block">Turno {minutes} Minutos</span>
+                <span className="relative block">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-pit-muted font-mono-telemetry">$</span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={1}
+                    value={localPricing[minutes]}
+                    onChange={(e) => setLocalPricing({ ...localPricing, [minutes]: parseInt(e.target.value, 10) || 0 })}
+                    className="w-full pl-8 pr-3 py-2 bg-pit-card border border-pit-line-strong rounded-lg text-pit-strong font-mono-telemetry font-bold text-base focus:outline-none focus:border-pit-accent disabled:cursor-not-allowed"
+                  />
+                </span>
+                <span className="text-xs text-pit-muted block">
+                  {localPricing[minutes] > 0
+                    ? `${formatCurrency(Math.round(localPricing[minutes] / minutes))} por minuto`
+                    : 'No se ofrece'}
+                </span>
+              </label>
+            ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-            <div className="w-full sm:w-72">
-              <label className="text-xs text-pit-muted block mb-1">
-                Precio por minuto adicional fuera de bloque:
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2">
+            <div className="w-full sm:w-96 space-y-2">
+              <span className="text-xs font-bold text-pit-body block">Minuto extra (cuando no es un bloque completo)</span>
+              <label className="flex items-center gap-2 text-xs text-pit-body cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={localPricing.extraPerMinute === null}
+                  onChange={(e) =>
+                    setLocalPricing({
+                      ...localPricing,
+                      extraPerMinute: e.target.checked ? null : Math.round(getAutoPerMinute(localPricing)),
+                    })
+                  }
+                  className="w-4 h-4 accent-pit-primary cursor-pointer"
+                />
+                Automático: el minuto del bloque más caro
               </label>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-pit-muted font-mono-telemetry">$</span>
                 <input
                   type="number"
                   min={0}
-                  step={50}
-                  value={localPricing.extraPerMinute}
+                  step={1}
+                  aria-label="Precio del minuto extra"
+                  disabled={localPricing.extraPerMinute === null}
+                  value={Math.round(getPerMinute(localPricing))}
                   onChange={(e) => setLocalPricing({ ...localPricing, extraPerMinute: parseInt(e.target.value, 10) || 0 })}
-                  className="w-full pl-8 pr-3 py-1.5 bg-pit-page border border-pit-line-strong rounded-lg text-pit-strong font-mono-telemetry font-bold text-sm focus:outline-none focus:border-pit-accent"
+                  className="w-full pl-8 pr-3 py-1.5 bg-pit-page border border-pit-line-strong rounded-lg text-pit-strong font-mono-telemetry font-bold text-base focus:outline-none focus:border-pit-accent disabled:cursor-not-allowed"
                 />
               </div>
             </div>
@@ -547,7 +512,7 @@ export const ConfiguracionSection: React.FC<ConfiguracionSectionProps> = ({
             <button
               type="button"
               onClick={async () => {
-                if (window.confirm('¿Deseás borrar todos los datos (operadores, autos, historial, saldos y cajas) y volver a los precios y promos por defecto?')) {
+                if (window.confirm('¿Deseás borrar todos los datos (operadores, autos, historial, saldos, cajas y promos) y volver a los precios por defecto?')) {
                   if (!(await backupBeforeOverwrite())) return;
                   resetAllData();
                   onRefreshAllData();

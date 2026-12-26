@@ -65,7 +65,7 @@ export const PromosEditor: React.FC<PromosEditorProps> = ({ promos, onUpdateProm
         </button>
       </div>
 
-      {promos.length === 0 && <p className="text-sm text-pit-muted">No hay promociones cargadas.</p>}
+      {promos.length === 0 && <p className="text-sm text-pit-muted">Todavía no hay promociones. Creá la primera con "Nueva Promo".</p>}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {promos.map((promo) => (

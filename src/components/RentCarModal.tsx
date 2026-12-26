@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Play, Clock, CreditCard, Banknote, Sparkles, User, ArrowRightLeft, ShieldCheck, Tag } from 'lucide-react';
 import { Car, PaymentMethod, PricingConfig, PromoPackage } from '../types';
 import { formatCurrency } from '../utils/storage';
+import { BlockMinutes, getActiveBlocks, quoteRental } from '../utils/pricing';
 
 interface RentCarModalProps {
   car: Car;
@@ -33,7 +34,7 @@ export const RentCarModal: React.FC<RentCarModalProps> = ({
   pendingCount = 0,
   onOpenPendingSelector,
 }) => {
-  const [selectedDuration, setSelectedDuration] = useState<number>(30);
+  const [selectedDuration, setSelectedDuration] = useState<number>(() => (pricing[30] > 0 ? 30 : getActiveBlocks(pricing)[0]?.minutes ?? 30));
   const [mode, setMode] = useState<'standard' | 'custom' | 'promo'>('standard');
   const [customMinutes, setCustomMinutes] = useState<string>('20');
   const [selectedPromo, setSelectedPromo] = useState<PromoPackage | null>(null);
@@ -44,7 +45,10 @@ export const RentCarModal: React.FC<RentCarModalProps> = ({
   const [extraCarIds, setExtraCarIds] = useState<string[]>([]);
 
   const extraCarsNeeded = mode === 'promo' && selectedPromo ? selectedPromo.carCount - 1 : 0;
-  const canSubmit = mode !== 'promo' || (selectedPromo !== null && extraCarIds.length === extraCarsNeeded);
+  const canSubmit =
+    mode === 'promo'
+      ? selectedPromo !== null && extraCarIds.length === extraCarsNeeded
+      : mode === 'custom' || getActiveBlocks(pricing).length > 0;
 
   const selectPromo = (promo: PromoPackage | null) => {
     setSelectedPromo(promo);
@@ -62,21 +66,11 @@ export const RentCarModal: React.FC<RentCarModalProps> = ({
 
   if (mode === 'standard') {
     finalMinutes = selectedDuration;
-    totalPrice = pricing[selectedDuration as 15 | 30 | 45 | 60] || 0;
+    totalPrice = pricing[selectedDuration as BlockMinutes] || 0;
   } else if (mode === 'custom') {
     const mins = Math.max(1, parseInt(customMinutes, 10) || 15);
     finalMinutes = mins;
-    if (mins <= 15) {
-      totalPrice = pricing[15];
-    } else if (mins <= 30) {
-      totalPrice = pricing[30];
-    } else if (mins <= 45) {
-      totalPrice = pricing[45];
-    } else if (mins <= 60) {
-      totalPrice = pricing[60];
-    } else {
-      totalPrice = pricing[60] + (mins - 60) * pricing.extraPerMinute;
-    }
+    totalPrice = quoteRental(pricing, mins);
   } else if (mode === 'promo' && selectedPromo) {
     finalMinutes = selectedPromo.durationMinutes;
     totalPrice = selectedPromo.price;
@@ -209,9 +203,11 @@ export const RentCarModal: React.FC<RentCarModalProps> = ({
             {/* Standard Presets Grid */}
             {mode === 'standard' && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {[15, 30, 45, 60].map((mins) => {
+                {getActiveBlocks(pricing).length === 0 && (
+                  <p className="col-span-full text-sm text-pit-muted">No hay precios cargados. Agregalos desde Configuración.</p>
+                )}
+                {getActiveBlocks(pricing).map(({ minutes: mins, price }) => {
                   const isSelected = selectedDuration === mins;
-                  const price = pricing[mins as 15 | 30 | 45 | 60];
                   return (
                     <button
                       key={mins}
@@ -272,7 +268,7 @@ export const RentCarModal: React.FC<RentCarModalProps> = ({
                   </div>
                 </div>
                 <p className="text-[11px] text-pit-muted">
-                  Calcula tarifa automática según el bloque más cercano + extras por minuto ($ {pricing.extraPerMinute}/min).
+                  Se cobra el bloque que cubre esos minutos. Si supera el bloque más largo, se suma el tiempo extra.
                 </p>
               </div>
             )}

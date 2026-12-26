@@ -11,7 +11,7 @@ interface InicioSectionProps {
   onToggleTrackPause: () => void;
   onSelectAvailableCar: (car: Car) => void;
   onSelectActiveCar: (car: Car) => void;
-  onQuickAddTime: (car: Car, minutes: number) => void;
+  onAddTime: (car: Car) => void;
   onOpenPendingSection: () => void;
   pendingCreditsCount: number;
 }
@@ -23,7 +23,7 @@ export const InicioSection: React.FC<InicioSectionProps> = ({
   onToggleTrackPause,
   onSelectAvailableCar,
   onSelectActiveCar,
-  onQuickAddTime,
+  onAddTime,
   onOpenPendingSection,
   pendingCreditsCount,
 }) => {
@@ -328,12 +328,12 @@ export const InicioSection: React.FC<InicioSectionProps> = ({
                   <>
                     <button
                       type="button"
-                      onClick={() => onQuickAddTime(car, 10)}
+                      onClick={() => onAddTime(car)}
                       className="flex-1 py-1 px-2 rounded bg-pit-raised hover:bg-pit-raised-hover text-pit-accent text-[11px] font-bold flex items-center justify-center gap-1 transition-colors"
-                      title="Agregar 10 min al turno"
+                      title="Agregar tiempo al turno"
                     >
                       <Plus className="w-3 h-3" />
-                      +10m
+                      Tiempo
                     </button>
                     <button
                       type="button"

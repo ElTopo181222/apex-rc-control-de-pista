@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { X, Plus, User, Clock, AlertTriangle, Bookmark, CheckCircle2, DollarSign } from 'lucide-react';
-import { Car, ActiveRental } from '../types';
+import { Car, ActiveRental, PricingConfig } from '../types';
 import { formatCurrency, formatTimeHours } from '../utils/storage';
+import { getActiveBlocks, getPerMinute, quoteAddedTime } from '../utils/pricing';
 
 interface ActiveRentalModalProps {
   car: Car;
   rental: ActiveRental;
+  pricing: PricingConfig;
+  initialTab: 'info' | 'add_time';
   remainingSeconds: number;
   onClose: () => void;
   onAddExtraTime: (extraMinutes: number, extraCharge: number) => void;
@@ -17,6 +20,8 @@ interface ActiveRentalModalProps {
 export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
   car,
   rental,
+  pricing,
+  initialTab,
   remainingSeconds,
   onClose,
   onAddExtraTime,
@@ -24,9 +29,19 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
   onCancelDefinitive,
   onFinishNormal,
 }) => {
-  const [activeTab, setActiveTab] = useState<'info' | 'add_time' | 'cancel_menu' | 'save_pending'>('info');
-  const [extraMinsInput, setExtraMinsInput] = useState<number>(10);
+  const [activeTab, setActiveTab] = useState<'info' | 'add_time' | 'cancel_menu' | 'save_pending'>(initialTab);
+  const [extraMinsInput, setExtraMinsInput] = useState<number>(getActiveBlocks(pricing)[0]?.minutes ?? 10);
   const [chargeExtra, setChargeExtra] = useState<boolean>(true);
+  const [customCharge, setCustomCharge] = useState<string | null>(null); // null = precio calculado
+  const extraCharge = !chargeExtra
+    ? 0
+    : customCharge === null
+    ? quoteAddedTime(pricing, rental, extraMinsInput)
+    : Math.max(0, Math.round(Number(customCharge) || 0));
+  const selectExtraMinutes = (minutes: number) => {
+    setExtraMinsInput(minutes);
+    setCustomCharge(null);
+  };
   const [cancelReason, setCancelReason] = useState<string>('Pausa a pedido del cliente');
   const [clientNameForPending, setClientNameForPending] = useState<string>(rental.clientName);
 
@@ -41,8 +56,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
 
   // Handle Add Extra Time
   const handleConfirmAddTime = () => {
-    const charge = chargeExtra ? extraMinsInput * 200 : 0;
-    onAddExtraTime(extraMinsInput, charge);
+    onAddExtraTime(extraMinsInput, extraCharge);
     setActiveTab('info');
   };
 
@@ -170,12 +184,12 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
               </div>
 
               {/* Preset buttons */}
-              <div className="grid grid-cols-4 gap-2">
-                {[5, 10, 15, 30].map((mins) => (
+              <div className="grid grid-cols-2 gap-2">
+                {getActiveBlocks(pricing).map(({ minutes: mins }) => (
                   <button
                     key={mins}
                     type="button"
-                    onClick={() => setExtraMinsInput(mins)}
+                    onClick={() => selectExtraMinutes(mins)}
                     className={`py-2 text-xs font-bold rounded border transition-colors ${
                       extraMinsInput === mins
                         ? 'bg-pit-primary text-pit-on-primary border-pit-accent'
@@ -183,6 +197,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                     }`}
                   >
                     +{mins} min
+                    <span className="block font-mono-telemetry">{formatCurrency(quoteAddedTime(pricing, rental, mins))}</span>
                   </button>
                 ))}
               </div>
@@ -190,14 +205,14 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
               {/* Custom input */}
               <div>
                 <label className="text-xs text-pit-muted block mb-1">
-                  O ingresar minutos manualmente:
+                  Otra cantidad de minutos ({formatCurrency(Math.round(getPerMinute(pricing)))} por minuto):
                 </label>
                 <input
                   type="number"
                   min={1}
                   max={120}
                   value={extraMinsInput}
-                  onChange={(e) => setExtraMinsInput(Math.max(1, parseInt(e.target.value, 10) || 1))}
+                  onChange={(e) => selectExtraMinutes(Math.max(1, parseInt(e.target.value, 10) || 1))}
                   className="w-full px-3 py-2 bg-pit-card border border-pit-line-strong rounded text-pit-strong text-sm font-bold font-mono-telemetry focus:outline-none focus:border-pit-accent"
                 />
               </div>
@@ -207,9 +222,23 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                 <div className="text-xs">
                   <span className="font-bold text-pit-strong block">Cobrar adicional</span>
                   <span className="text-pit-muted">
-                    {chargeExtra ? formatCurrency(extraMinsInput * 200) : 'Sin cargo adicional ($ 0)'}
+                    {chargeExtra ? `Diferencia por ${rental.totalMinutes + extraMinsInput} min en total` : 'Sin cargo adicional ($ 0)'}
                   </span>
                 </div>
+                {chargeExtra && (
+                  <div className="ml-auto mr-3 flex items-center gap-1.5 text-sm font-bold text-pit-strong">
+                    $
+                    <input
+                      type="number"
+                      min={0}
+                      step={1}
+                      aria-label="Monto a cobrar"
+                      value={customCharge ?? extraCharge}
+                      onChange={(e) => setCustomCharge(e.target.value)}
+                      className="w-28 px-2 py-1.5 bg-pit-page border border-pit-line-strong rounded text-pit-strong text-sm font-bold font-mono-telemetry focus:outline-none focus:border-pit-accent"
+                    />
+                  </div>
+                )}
                 <input
                   type="checkbox"
                   checked={chargeExtra}
@@ -231,7 +260,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                   onClick={handleConfirmAddTime}
                   className="flex-[2] py-2 rounded-lg bg-pit-primary hover:bg-pit-primary-hover text-pit-on-primary text-xs font-black uppercase tracking-wide"
                 >
-                  Confirmar +{extraMinsInput} min
+                  Confirmar +{extraMinsInput} min • {formatCurrency(extraCharge)}
                 </button>
               </div>
             </div>

@@ -77,7 +77,7 @@ export interface PricingConfig {
   30: number;
   45: number;
   60: number;
-  extraPerMinute: number;
+  extraPerMinute: number | null; // null = automático, según el bloque más caro por minuto
 }
 
 export interface PromoPackage {

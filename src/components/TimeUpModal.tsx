@@ -1,18 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BellRing, Check, Plus, AlertOctagon } from 'lucide-react';
-import { Car } from '../types';
+import { BellRing, Check, AlertOctagon } from 'lucide-react';
+import { Car, PricingConfig } from '../types';
+import { formatCurrency } from '../utils/storage';
+import { getActiveBlocks, quoteAddedTime } from '../utils/pricing';
 
 interface TimeUpModalProps {
   car: Car;
   waitingCars: Car[];
+  pricing: PricingConfig;
   onDismiss: () => void;
-  onAddExtraTime: (extraMinutes: number) => void;
+  onOtherTime: () => void;
+  onAddExtraTime: (extraMinutes: number, extraCharge: number) => void;
 }
 
 export const TimeUpModal: React.FC<TimeUpModalProps> = ({
   car,
   waitingCars,
+  pricing,
   onDismiss,
+  onOtherTime,
   onAddExtraTime,
 }) => {
   // Con varios avisos seguidos, un doble clic no debe liberar también el auto siguiente
@@ -23,14 +29,14 @@ export const TimeUpModal: React.FC<TimeUpModalProps> = ({
   }, []);
 
   // Al elegir, la tarjeta muestra el resultado y sale; recién entonces entra el aviso siguiente
-  const [result, setResult] = useState<{ text: string; action: 'release' | 'extend' } | null>(null);
+  const [result, setResult] = useState<{ text: string; extra?: { minutes: number; price: number } } | null>(null);
   const handlersRef = useRef({ onDismiss, onAddExtraTime });
   handlersRef.current = { onDismiss, onAddExtraTime };
   useEffect(() => {
     if (!result) return;
     const timer = setTimeout(() => {
-      if (result.action === 'release') handlersRef.current.onDismiss();
-      else handlersRef.current.onAddExtraTime(10);
+      if (result.extra) handlersRef.current.onAddExtraTime(result.extra.minutes, result.extra.price);
+      else handlersRef.current.onDismiss();
     }, 1000);
     return () => clearTimeout(timer);
   }, [result]);
@@ -97,7 +103,7 @@ export const TimeUpModal: React.FC<TimeUpModalProps> = ({
         <div className="space-y-2 pt-2">
           <button
             type="button"
-            onClick={() => setResult({ text: `${car.number} liberado`, action: 'release' })}
+            onClick={() => setResult({ text: `${car.number} liberado` })}
             disabled={!ready}
             className="w-full py-3.5 px-4 rounded-xl bg-pit-ok hover:bg-pit-ok-hover text-slate-950 font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition-all"
           >
@@ -105,15 +111,31 @@ export const TimeUpModal: React.FC<TimeUpModalProps> = ({
             Confirmar y Liberar {car.number}
           </button>
 
-          <button
-            type="button"
-            onClick={() => setResult({ text: `+10 minutos para ${car.number}`, action: 'extend' })}
-            disabled={!ready}
-            className="w-full py-2.5 px-4 rounded-xl bg-pit-raised hover:bg-pit-raised-hover text-pit-accent font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
-          >
-            <Plus className="w-4 h-4" />
-            Agregar +10 Minutos Extra
-          </button>
+          <div className="grid grid-cols-2 gap-2">
+            {car.currentRental && getActiveBlocks(pricing).map(({ minutes }) => {
+              const price = quoteAddedTime(pricing, car.currentRental!, minutes);
+              return (
+              <button
+                key={minutes}
+                type="button"
+                onClick={() => setResult({ text: `+${minutes} minutos para ${car.number}`, extra: { minutes, price } })}
+                disabled={!ready}
+                className="py-2.5 px-4 rounded-xl bg-pit-raised hover:bg-pit-raised-hover text-pit-accent font-bold text-sm transition-colors"
+              >
+                +{minutes} min
+                <span className="block text-xs text-pit-strong font-mono-telemetry">Cobrar {formatCurrency(price)}</span>
+              </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={onOtherTime}
+              disabled={!ready}
+              className="col-span-2 py-2.5 px-4 rounded-xl bg-pit-raised hover:bg-pit-raised-hover text-pit-accent font-bold text-sm transition-colors"
+            >
+              Otro tiempo
+            </button>
+          </div>
         </div>
       </div>
     </div>

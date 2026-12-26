@@ -15,43 +15,19 @@ const STORAGE_KEYS = {
 
 export const DEFAULT_OPERATORS: string[] = [];
 
+// Un bloque en 0 no se ofrece
 export const DEFAULT_PRICING: PricingConfig = {
-  15: 3500,
-  30: 6000,
-  45: 8500,
-  60: 10500,
-  extraPerMinute: 200,
+  15: 10000,
+  30: 18000,
+  45: 0,
+  60: 0,
+  extraPerMinute: null,
 };
 
-export const DEFAULT_PROMOS: PromoPackage[] = [
-  {
-    id: 'promo-1',
-    title: 'Combo Cumpleaños 3x2',
-    description: '3 autos simultáneos (30 min cada uno)',
-    durationMinutes: 30,
-    price: 12000,
-    carCount: 3,
-    badge: '3 AUTOS',
-  },
-  {
-    id: 'promo-2',
-    title: 'Doble Turno 40 min',
-    description: 'Práctica + Clasificación continuas',
-    durationMinutes: 40,
-    price: 7500,
-    carCount: 1,
-    badge: 'POPULAR',
-  },
-  {
-    id: 'promo-3',
-    title: 'Pase Piloto VIP 1 Hora',
-    description: 'Incluye cambio de modelo en boxes',
-    durationMinutes: 60,
-    price: 11000,
-    carCount: 1,
-    badge: 'PRO',
-  }
-];
+// Precios de ejemplo de las versiones 1.0 y 1.1
+const OLD_DEMO_PRICING: PricingConfig = { 15: 3500, 30: 6000, 45: 8500, 60: 10500, extraPerMinute: 200 };
+
+export const DEFAULT_PROMOS: PromoPackage[] = [];
 
 export const DEFAULT_SETTINGS: OperatorSettings = {
   operatorName: '',
@@ -167,7 +143,12 @@ export function loadPricing(): PricingConfig {
       savePricing(DEFAULT_PRICING);
       return DEFAULT_PRICING;
     }
-    return JSON.parse(raw);
+    const pricing: PricingConfig = JSON.parse(raw);
+    // Si nunca se cambiaron los precios de ejemplo, se pasan a los actuales
+    const isOldDemo = (Object.keys(OLD_DEMO_PRICING) as unknown as (keyof PricingConfig)[]).every(
+      (key) => pricing[key] === OLD_DEMO_PRICING[key]
+    );
+    return isOldDemo ? DEFAULT_PRICING : pricing;
   } catch (err) {
     console.error('Failed to load pricing config', err);
     return DEFAULT_PRICING;

@@ -116,6 +116,8 @@ export default function App() {
   // Modals
   const [selectedAvailableCar, setSelectedAvailableCar] = useState<Car | null>(null);
   const [selectedActiveCar, setSelectedActiveCar] = useState<Car | null>(null);
+  const [openInAddTime, setOpenInAddTime] = useState(false);
+  const [alertAddTimeCarId, setAlertAddTimeCarId] = useState<string | null>(null); // eligió "Otro tiempo" en el aviso
   const [timeUpQueue, setTimeUpQueue] = useState<string[]>(() => getUnconfirmedTimeUps(cars)); // autos con aviso pendiente, en orden
   // Se atienden en el orden en que vencieron: el aviso abierto no cambia de auto si vence otro
   const [timeUpCar = null, ...waitingTimeUpCars] = timeUpQueue
@@ -174,7 +176,9 @@ export default function App() {
   }, []);
 
   // La alarma se repite hasta que se atiendan todos los avisos
-  const hasPendingTimeUp = timeUpCar !== null;
+  // Mientras se elige otro tiempo, el aviso se oculta; si se cierra sin agregar, vuelve a aparecer
+  const addingTimeFromAlert = timeUpCar !== null && alertAddTimeCarId === timeUpCar.id;
+  const hasPendingTimeUp = timeUpCar !== null && !addingTimeFromAlert;
   useEffect(() => {
     if (!hasPendingTimeUp) return;
     const timer = setInterval(() => {
@@ -334,6 +338,9 @@ export default function App() {
   // ADD EXTRA TIME TO ACTIVE CAR
   const handleAddExtraTime = (carId: string, extraMinutes: number, extraCharge: number) => {
     playUiClickSound();
+    dismissTimeUp(carId);
+    setAlertAddTimeCarId(null);
+    setOpenInAddTime(false);
     const updatedCars = cars.map((c) => {
       if (c.id === carId && c.currentRental) {
         const currentEndTime = Math.max(c.currentRental.pausedAt ?? Date.now(), c.currentRental.endTime);
@@ -379,6 +386,8 @@ export default function App() {
     const car = cars.find((c) => c.id === carId);
     if (!car || !car.currentRental) return;
 
+    dismissTimeUp(carId);
+    setAlertAddTimeCarId(null);
     playUiClickSound();
     const ticketId = `TK-${Math.floor(1000 + Math.random() * 9000)}`;
 
@@ -442,6 +451,8 @@ export default function App() {
     const car = cars.find((c) => c.id === carId);
     if (!car || !car.currentRental) return;
 
+    dismissTimeUp(carId);
+    setAlertAddTimeCarId(null);
     playUiClickSound();
 
     // 1. Add History Record
@@ -490,6 +501,7 @@ export default function App() {
     playUiClickSound();
 
     dismissTimeUp(carId);
+    setAlertAddTimeCarId(null);
 
     // 1. Add History
     const historyItem: RentalHistoryItem = {
@@ -852,8 +864,14 @@ export default function App() {
             trackPaused={trackPaused}
             onToggleTrackPause={handleToggleTrackPause}
             onSelectAvailableCar={(car) => setSelectedAvailableCar(car)}
-            onSelectActiveCar={(car) => setSelectedActiveCar(car)}
-            onQuickAddTime={(car, mins) => handleAddExtraTime(car.id, mins, 0)}
+            onSelectActiveCar={(car) => {
+              setOpenInAddTime(false);
+              setSelectedActiveCar(car);
+            }}
+            onAddTime={(car) => {
+              setOpenInAddTime(true);
+              setSelectedActiveCar(car);
+            }}
             onOpenPendingSection={() => setActiveTab('pendientes')}
             pendingCreditsCount={activePendingCount}
           />
@@ -928,10 +946,16 @@ export default function App() {
       {/* 2. Active Rental Inspection / Extra Time / Cancel Modal */}
       {selectedActiveCar && selectedActiveCar.currentRental && (
         <ActiveRentalModal
+          key={`${selectedActiveCar.id}-${addingTimeFromAlert}`}
           car={selectedActiveCar}
           rental={selectedActiveCar.currentRental}
+          pricing={pricing}
+          initialTab={openInAddTime ? 'add_time' : 'info'}
           remainingSeconds={Math.max(0, Math.floor(getRemainingMs(selectedActiveCar.currentRental, currentTime) / 1000))}
-          onClose={() => setSelectedActiveCar(null)}
+          onClose={() => {
+            setSelectedActiveCar(null);
+            setAlertAddTimeCarId(null);
+          }}
           onAddExtraTime={(extraMinutes, extraCharge) => handleAddExtraTime(selectedActiveCar.id, extraMinutes, extraCharge)}
           onSaveRemainingAndRelease={(clientName, remainingMinutes, note) =>
             handleSaveRemainingAndRelease(selectedActiveCar.id, clientName, remainingMinutes, note)
@@ -942,15 +966,20 @@ export default function App() {
       )}
 
       {/* 3. Finished Race / Time Up Siren Modal */}
-      {timeUpCar && (
+      {timeUpCar && !addingTimeFromAlert && (
         <TimeUpModal
           key={timeUpCar.id}
           car={timeUpCar}
           waitingCars={waitingTimeUpCars}
+          onOtherTime={() => {
+            setAlertAddTimeCarId(timeUpCar.id);
+            setOpenInAddTime(true);
+            setSelectedActiveCar(timeUpCar);
+          }}
+          pricing={pricing}
           onDismiss={() => handleFinishNormal(timeUpCar.id)}
-          onAddExtraTime={(extraMinutes) => {
-            handleAddExtraTime(timeUpCar.id, extraMinutes, 0);
-            dismissTimeUp(timeUpCar.id);
+          onAddExtraTime={(extraMinutes, extraCharge) => {
+            handleAddExtraTime(timeUpCar.id, extraMinutes, extraCharge);
           }}
         />
       )}
