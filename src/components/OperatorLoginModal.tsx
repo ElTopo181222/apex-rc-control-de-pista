@@ -63,11 +63,11 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
         {/* Header */}
         <div className="p-6 bg-gradient-to-r from-pit-panel to-pit-card border-b border-pit-line flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <Logo className="h-20 w-auto shrink-0" />
+            <Logo className="h-24 w-auto shrink-0" />
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-black uppercase tracking-wider text-pit-accent font-mono-telemetry">
-                  MDQ RADIO CONTROL • INICIO DE TURNO
+                  INICIO DE TURNO
                 </span>
               </div>
               <h2 className="text-xl font-black text-pit-strong font-heading tracking-tight">

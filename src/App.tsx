@@ -677,20 +677,10 @@ export default function App() {
           {/* Brand & Track Status */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 cursor-pointer" onClick={() => setActiveTab('inicio')}>
-              <Logo className="h-12 w-auto shrink-0" />
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-base font-black tracking-tight text-pit-strong font-heading">
-                    MDQ <span className="text-pit-accent">Radio Control</span>
-                  </span>
-                  <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-pit-raised text-pit-muted">
-                    v1.2 OFFLINE
-                  </span>
-                </div>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-pit-muted block">
-                  Control de Pista
-                </span>
-              </div>
+              <Logo className="h-20 w-auto shrink-0" />
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-pit-raised text-pit-muted">
+                v1.2 OFFLINE
+              </span>
             </div>
 
             {/* Pista Activa indicator */}
