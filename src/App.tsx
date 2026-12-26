@@ -5,7 +5,6 @@ import {
   DollarSign,
   Bookmark,
   Settings as SettingsIcon,
-  Zap,
   Clock,
   Car as CarIcon,
   Radio,
@@ -56,6 +55,7 @@ import {
 import { playRaceFinishAlarm, playUiClickSound } from './utils/audio';
 import { desktop, BackupStatus } from './utils/desktop';
 import { getRemainingMs, getUnconfirmedTimeUps, isTrackPaused, splitPrice } from './utils/rental';
+import { Logo } from './components/Logo';
 import { InicioSection } from './components/InicioSection';
 import { HistorialSection } from './components/HistorialSection';
 import { RecaudacionTabs } from './components/RecaudacionTabs';
@@ -677,20 +677,18 @@ export default function App() {
           {/* Brand & Track Status */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 cursor-pointer" onClick={() => setActiveTab('inicio')}>
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-pit-primary to-pit-primary-glow flex items-center justify-center text-slate-950 font-black shadow-lg shadow-cyan-500/20">
-                <Zap className="w-5 h-5 fill-slate-950" />
-              </div>
+              <Logo className="h-12 w-auto shrink-0" />
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-base font-black tracking-tight text-pit-strong font-heading">
-                    APEX<span className="text-pit-accent">.RC</span>
+                    MDQ <span className="text-pit-accent">Radio Control</span>
                   </span>
                   <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-pit-raised text-pit-muted">
-                    v1.1 OFFLINE
+                    v1.2 OFFLINE
                   </span>
                 </div>
                 <span className="text-[10px] uppercase font-bold tracking-widest text-pit-muted block">
-                  Track Management
+                  Control de Pista
                 </span>
               </div>
             </div>

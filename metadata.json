@@ -1,5 +1,5 @@
 {
-  "name": "APEX.RC - Control de Pista",
+  "name": "MDQ Radio Control",
   "description": "Sistema offline de gestión y cronometraje de alquiler de autos a control remoto para locales de entretenimiento.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

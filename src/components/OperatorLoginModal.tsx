@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { UserCheck, UserPlus, Trash2, ArrowRight, Shield, Sparkles, X, Check } from 'lucide-react';
+import { UserPlus, Trash2, ArrowRight, Shield, Sparkles, X, Check } from 'lucide-react';
+
+import { Logo } from './Logo';
 
 interface OperatorLoginModalProps {
   isOpen: boolean;
@@ -61,13 +63,11 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
         {/* Header */}
         <div className="p-6 bg-gradient-to-r from-pit-panel to-pit-card border-b border-pit-line flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-pit-primary to-pit-primary-glow flex items-center justify-center text-slate-950 font-black shadow-lg shadow-cyan-500/20 shrink-0">
-              <UserCheck className="w-6 h-6" />
-            </div>
+            <Logo className="h-20 w-auto shrink-0" />
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-black uppercase tracking-wider text-pit-accent font-mono-telemetry">
-                  APEX.RC • INICIO DE TURNO
+                  MDQ RADIO CONTROL • INICIO DE TURNO
                 </span>
               </div>
               <h2 className="text-xl font-black text-pit-strong font-heading tracking-tight">

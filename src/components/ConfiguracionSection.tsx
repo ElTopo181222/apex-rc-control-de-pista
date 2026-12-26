@@ -156,7 +156,7 @@ export const ConfiguracionSection: React.FC<ConfiguracionSectionProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `backup_apex_rc_${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `backup_mdq_rc_${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -474,7 +474,7 @@ export const ConfiguracionSection: React.FC<ConfiguracionSectionProps> = ({
                     : 'activo'}
                 </p>
               )}
-              <p className="text-pit-muted">Una copia por día en Documentos \ Apex RC Respaldos. Se conservan las últimas 60.</p>
+              <p className="text-pit-muted">Una copia por día en Documentos \ MDQ Radio Control Respaldos. Se conservan las últimas 60.</p>
               {backupStatus.file && (
                 <button type="button" onClick={() => desktop?.openBackupFolder()} className="font-bold text-pit-accent underline">
                   Abrir carpeta de respaldos

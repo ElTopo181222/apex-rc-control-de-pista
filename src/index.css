@@ -194,3 +194,8 @@
     animation: none;
   }
 }
+
+:root:not([data-theme="light"]) .logo-light,
+:root[data-theme="light"] .logo-dark {
+  display: none;
+}

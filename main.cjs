@@ -1,13 +1,16 @@
 const { app, BrowserWindow, Notification, ipcMain, shell } = require('electron');
+const fs = require('fs');
 const path = require('path');
 const { saveBackup } = require('./backup.cjs');
 
+// Este id, el "name" de package.json y las claves apex_rc_* conservan el nombre viejo a propósito:
+// si cambian, al actualizar se pierden los datos guardados.
 // Mismo id que "appId" en package.json: Windows lo exige para mostrar notificaciones
 app.setAppUserModelId('com.apexrc.controldepista');
 // La alarma tiene que sonar aunque nadie haya tocado la pantalla desde que se abrió la app
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
-const backupDir = () => path.join(app.getPath('documents'), 'Apex RC Respaldos');
+const backupDir = () => path.join(app.getPath('documents'), 'MDQ Radio Control Respaldos');
 
 // Una escritura por vez, para que dos copias seguidas no se pisen
 let backupQueue = Promise.resolve();
@@ -58,7 +61,18 @@ function createWindow() {
   // win.webContents.openDevTools();
 }
 
+// Las copias hechas con el nombre anterior de la app pasan a la carpeta nueva
+function moveOldBackups() {
+  const oldDir = path.join(app.getPath('documents'), 'Apex RC Respaldos');
+  try {
+    if (fs.existsSync(oldDir) && !fs.existsSync(backupDir())) fs.renameSync(oldDir, backupDir());
+  } catch (err) {
+    console.error('Could not move old backups', err);
+  }
+}
+
 app.whenReady().then(() => {
+  moveOldBackups();
   createWindow();
 
   app.on('activate', () => {

@@ -1,4 +1,4 @@
-// Web Audio API offline siren & buzzer synthesizer for APEX.RC
+// Web Audio API offline siren & buzzer synthesizer for MDQ Radio Control
 
 let audioCtx: AudioContext | null = null;
 
