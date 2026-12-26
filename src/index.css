@@ -1,19 +1,121 @@
 @import "tailwindcss";
 
+/* Tema oscuro (por defecto) */
+@theme static {
+  --color-pit-page: #0b1326;
+  --color-pit-card: #131b2e;
+  --color-pit-panel: #171f33;
+  --color-pit-panel-hover: #1a243d;
+  --color-pit-active: #1e2a44;
+  --color-pit-critical: #1a1420;
+  --color-pit-maint: #161d2b;
+  --color-pit-raised: #222a3d;
+  --color-pit-raised-hover: #2d3449;
+  --color-pit-line: #222a3d;
+  --color-pit-line-strong: #2d3449;
+  --color-pit-line-bright: #3d494c;
+  --color-pit-line-faint: #1e293b;
+  --color-pit-line-hot: #382635;
+  --color-pit-line-warn: #38332a;
+  --color-pit-strong: #ffffff;
+  --color-pit-body: #dae2fd;
+  --color-pit-soft: #bcc9cd;
+  --color-pit-muted: #869397;
+  --color-pit-faint: #5d6878;
+  --color-pit-accent: #4cd7f6;
+  --color-pit-primary: #06b6d4;
+  --color-pit-primary-hover: #0891b2;
+  --color-pit-primary-glow: #38bdf8;
+  --color-pit-on-primary: #003640;
+  --color-pit-on-primary-soft: #00424f;
+  --color-pit-ok: #10b981;
+  --color-pit-ok-hover: #059669;
+  --color-pit-hot: #f97316;
+  --color-pit-hot-hover: #ea580c;
+  --color-pit-hot-soft: #ffb690;
+  --color-pit-on-hot: #1c0800;
+  --color-pit-on-hot-soft: #4a1c00;
+  --color-pit-danger: #ef4444;
+  --color-pit-danger-soft: #ffb4ab;
+  --color-pit-warn: #f59e0b;
+}
+
+/* Tema claro: alto contraste para usar a pleno sol */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-pit-page: #eef2f6;
+  --color-pit-card: #ffffff;
+  --color-pit-panel: #ffffff;
+  --color-pit-panel-hover: #e3eaf2;
+  --color-pit-active: #d6e4f2;
+  --color-pit-critical: #ffe3e3;
+  --color-pit-maint: #f3ead9;
+  --color-pit-raised: #dce3eb;
+  --color-pit-raised-hover: #c5cfdb;
+  --color-pit-line: #8593a5;
+  --color-pit-line-strong: #64748b;
+  --color-pit-line-bright: #475569;
+  --color-pit-line-faint: #a3afbd;
+  --color-pit-line-hot: #b23c00;
+  --color-pit-line-warn: #8a4b00;
+  --color-pit-strong: #000000;
+  --color-pit-body: #0f172a;
+  --color-pit-soft: #1e293b;
+  --color-pit-muted: #334155;
+  --color-pit-faint: #4b5563;
+  --color-pit-accent: #004a8f;
+  --color-pit-primary: #00569e;
+  --color-pit-primary-hover: #003f75;
+  --color-pit-primary-glow: #0369a1;
+  --color-pit-on-primary: #ffffff;
+  --color-pit-on-primary-soft: #ffffff;
+  --color-pit-ok: #05603a;
+  --color-pit-ok-hover: #044a2d;
+  --color-pit-hot: #b23c00;
+  --color-pit-hot-hover: #8a2c00;
+  --color-pit-hot-soft: #7a2800;
+  --color-pit-on-hot: #ffffff;
+  --color-pit-on-hot-soft: #ffffff;
+  --color-pit-danger: #b00018;
+  --color-pit-danger-soft: #8f0015;
+  --color-pit-warn: #8a4b00;
+
+  /* Colores de estado de Tailwind, oscurecidos para leerse sobre blanco */
+  --color-emerald-300: #044a2d;
+  --color-emerald-400: #05603a;
+  --color-emerald-500: #05703f;
+  --color-red-300: #8f0015;
+  --color-red-400: #a80017;
+  --color-red-500: #c00018;
+  --color-red-600: #b00018;
+  --color-red-700: #8a0013;
+  --color-red-900: #fca5a5;
+  --color-red-950: #fca5a5;
+  --color-amber-300: #6b3a00;
+  --color-amber-400: #7a4100;
+  --color-amber-500: #a35a00;
+  --color-orange-500: #b23c00;
+  --color-cyan-500: #0369a1;
+  --color-purple-400: #5b1fa6;
+  --color-purple-500: #6d28d9;
+  --color-blue-400: #1d4391;
+  --color-slate-950: #ffffff;
+}
+
 @layer base {
   body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background-color: #0b1326;
-    color: #dae2fd;
+    font-family: 'Inter Variable', system-ui, sans-serif;
+    background-color: var(--color-pit-page);
+    color: var(--color-pit-body);
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-heading {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
   }
 
   .font-mono-telemetry {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'JetBrains Mono Variable', monospace;
     font-variant-numeric: tabular-nums;
   }
 }
@@ -24,14 +126,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b1326;
+  background: var(--color-pit-page);
 }
 ::-webkit-scrollbar-thumb {
-  background: #222a3d;
+  background: var(--color-pit-line);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #06b6d4;
+  background: var(--color-pit-primary);
 }
 
 @keyframes pulse-border-red {
@@ -45,4 +147,50 @@
 
 .animate-pulse-border-red {
   animation: pulse-border-red 1.2s infinite ease-in-out;
+}
+
+/* Al sol, el parpadeo y las transparencias lavan el texto */
+:root[data-theme="light"] .animate-pulse {
+  animation: none;
+}
+:root[data-theme="light"] .opacity-80 {
+  opacity: 1;
+}
+
+/* Avisos de tiempo finalizado: uno sale por la izquierda y el siguiente entra por la derecha */
+@keyframes timeup-enter {
+  from { transform: translateX(60vw) rotate(4deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes timeup-exit {
+  0%, 70% { transform: none; opacity: 1; }
+  100% { transform: translateX(-60vw) rotate(-4deg); opacity: 0; }
+}
+@keyframes timeup-check {
+  from { transform: scale(0.3); }
+  60% { transform: scale(1.15); }
+  to { transform: scale(1); }
+}
+.animate-timeup-enter {
+  animation: timeup-enter 0.4s ease-out;
+}
+.animate-timeup-exit {
+  animation: timeup-exit 1s ease-in forwards;
+}
+.animate-timeup-check {
+  animation: timeup-check 0.3s ease-out;
+}
+/* Con los efectos de animación de Windows apagados: solo fundido, sin desplazamiento */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes timeup-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes timeup-exit {
+    0%, 70% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  .animate-timeup-check {
+    animation: none;
+  }
 }

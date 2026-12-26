@@ -2,6 +2,12 @@ export type CarStatus = 'disponible' | 'ocupado' | 'mantenimiento';
 
 export type PaymentMethod = 'Efectivo' | 'Mercado Pago' | 'Tarjeta D/C' | 'Transferencia';
 
+export interface Payment {
+  at: number;
+  amount: number;
+  operatorName: string;
+}
+
 export interface ActiveRental {
   id: string;
   carId: string;
@@ -17,6 +23,8 @@ export interface ActiveRental {
   paymentMethod: PaymentMethod;
   notes?: string;
   alertAcknowledged?: boolean;
+  payments?: Payment[];
+  pausedAt?: number; // con valor mientras la pista está pausada
   operatorName?: string;
 }
 
@@ -45,6 +53,7 @@ export interface RentalHistoryItem {
   status: 'completado' | 'cancelado_con_cobro' | 'tiempo_guardado';
   savedRemainingMinutes?: number;
   dateString: string; // YYYY-MM-DD
+  payments?: Payment[];
   ticketId?: string;
   operatorName?: string;
 }
@@ -76,8 +85,35 @@ export interface PromoPackage {
   title: string;
   description: string;
   durationMinutes: number;
-  price: number;
+  price: number; // total de la promo, no por auto
+  carCount: number;
   badge?: string;
+}
+
+export interface CashMovement {
+  id: string;
+  type: 'retiro' | 'ingreso';
+  amount: number;
+  note: string;
+  at: number;
+  operatorName: string;
+}
+
+export interface CashShift {
+  id: string;
+  operatorName: string;
+  openedAt: number;
+  openingCash: number;
+  movements: CashMovement[];
+  // Se completan al cerrar la caja
+  closedAt?: number;
+  closedBy?: string;
+  countedCash?: number;
+  closingNote?: string;
+  expectedCash?: number;
+  total?: number;
+  byMethod?: Record<PaymentMethod, number>;
+  byOperator?: Record<string, number>;
 }
 
 export interface OperatorSettings {

@@ -57,22 +57,22 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="w-full max-w-lg bg-[#171f33] border border-[#2d3449] rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="w-full max-w-lg bg-pit-panel border border-pit-line-strong rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#222a3d] bg-[#131b2e]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-pit-line bg-pit-card">
           <div className="flex items-center gap-3">
-            <span className="px-2.5 py-1 text-xs font-black tracking-wider bg-[#ef4444] text-white rounded font-mono-telemetry animate-pulse">
+            <span className="px-2.5 py-1 text-xs font-black tracking-wider bg-pit-danger text-white rounded font-mono-telemetry animate-pulse">
               EN PISTA {car.number}
             </span>
             <div>
-              <h3 className="text-base font-bold text-white tracking-wide">{car.name}</h3>
-              <p className="text-xs text-[#869397]">{car.category} • {car.channelRf}</p>
+              <h3 className="text-base font-bold text-pit-strong tracking-wide">{car.name}</h3>
+              <p className="text-xs text-pit-muted">{car.category} • {car.channelRf}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-[#869397] hover:text-white rounded-lg hover:bg-[#222a3d] transition-colors"
+            className="p-1.5 text-pit-muted hover:text-pit-strong rounded-lg hover:bg-pit-raised transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -84,36 +84,36 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
           <div className={`p-5 rounded-xl border text-center relative overflow-hidden ${
             remainingSeconds <= 60
               ? 'bg-red-950/40 border-red-500/60 shadow-lg shadow-red-500/20'
-              : 'bg-[#0b1326] border-[#222a3d]'
+              : 'bg-pit-page border-pit-line'
           }`}>
-            <span className="text-xs uppercase tracking-widest font-bold text-[#869397] block mb-1">
+            <span className="text-xs uppercase tracking-widest font-bold text-pit-muted block mb-1">
               {remainingSeconds <= 0 ? '¡CARRERA FINALIZADA!' : 'TIEMPO RESTANTE DE TURNO'}
             </span>
             <div className={`text-5xl sm:text-6xl font-black font-mono-telemetry tracking-tight ${
-              remainingSeconds <= 60 ? 'text-red-400 animate-pulse' : 'text-[#4cd7f6]'
+              remainingSeconds <= 60 ? 'text-red-400 animate-pulse' : 'text-pit-accent'
             }`}>
               {formatSecondsToClock(remainingSeconds)}
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#222a3d] flex items-center justify-around text-xs">
+            <div className="mt-4 pt-3 border-t border-pit-line flex items-center justify-around text-xs">
               <div>
-                <span className="text-[#869397] block">Piloto</span>
-                <span className="font-bold text-white text-sm">{rental.clientName}</span>
+                <span className="text-pit-muted block">Piloto</span>
+                <span className="font-bold text-pit-strong text-sm">{rental.clientName}</span>
               </div>
-              <div className="w-[1px] h-6 bg-[#222a3d]" />
+              <div className="w-[1px] h-6 bg-pit-raised" />
               <div>
-                <span className="text-[#869397] block">Inicio</span>
-                <span className="font-bold text-white font-mono-telemetry">{formatTimeHours(rental.startTime)}</span>
+                <span className="text-pit-muted block">Inicio</span>
+                <span className="font-bold text-pit-strong font-mono-telemetry">{formatTimeHours(rental.startTime)}</span>
               </div>
-              <div className="w-[1px] h-6 bg-[#222a3d]" />
+              <div className="w-[1px] h-6 bg-pit-raised" />
               <div>
-                <span className="text-[#869397] block">Total</span>
-                <span className="font-bold text-white font-mono-telemetry">{rental.totalMinutes} min</span>
+                <span className="text-pit-muted block">Total</span>
+                <span className="font-bold text-pit-strong font-mono-telemetry">{rental.totalMinutes} min</span>
               </div>
-              <div className="w-[1px] h-6 bg-[#222a3d]" />
+              <div className="w-[1px] h-6 bg-pit-raised" />
               <div>
-                <span className="text-[#869397] block">Cobrado</span>
-                <span className="font-bold text-[#10b981] font-mono-telemetry">{formatCurrency(rental.pricePaid)}</span>
+                <span className="text-pit-muted block">Cobrado</span>
+                <span className="font-bold text-pit-ok font-mono-telemetry">{formatCurrency(rental.pricePaid)}</span>
               </div>
             </div>
           </div>
@@ -125,7 +125,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('add_time')}
-                  className="py-3 px-4 rounded-lg bg-[#06b6d4]/15 border border-[#4cd7f6]/40 text-[#4cd7f6] hover:bg-[#06b6d4]/25 text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+                  className="py-3 px-4 rounded-lg bg-pit-primary/15 border border-pit-accent/40 text-pit-accent hover:bg-pit-primary/25 text-sm font-bold flex items-center justify-center gap-2 transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                   Agregar Tiempo Extra
@@ -134,7 +134,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('cancel_menu')}
-                  className="py-3 px-4 rounded-lg bg-[#ef4444]/15 border border-[#ef4444]/40 text-[#ffb4ab] hover:bg-[#ef4444]/25 text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+                  className="py-3 px-4 rounded-lg bg-pit-danger/15 border border-pit-danger/40 text-pit-danger-soft hover:bg-pit-danger/25 text-sm font-bold flex items-center justify-center gap-2 transition-colors"
                 >
                   <AlertTriangle className="w-4 h-4" />
                   Cancelar / Pausar
@@ -144,7 +144,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
               <button
                 type="button"
                 onClick={onFinishNormal}
-                className="w-full py-3 px-4 rounded-lg bg-[#10b981] hover:bg-[#059669] text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 px-4 rounded-lg bg-pit-ok hover:bg-pit-ok-hover text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 Finalizar Tanda y Liberar Auto a Boxes
@@ -154,16 +154,16 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
 
           {/* TAB: ADD TIME */}
           {activeTab === 'add_time' && (
-            <div className="p-4 bg-[#0b1326] border border-[#2d3449] rounded-xl space-y-4 animate-in fade-in">
+            <div className="p-4 bg-pit-page border border-pit-line-strong rounded-xl space-y-4 animate-in fade-in">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Plus className="w-4 h-4 text-[#4cd7f6]" />
+                <h4 className="text-sm font-bold text-pit-strong flex items-center gap-2">
+                  <Plus className="w-4 h-4 text-pit-accent" />
                   Extender Tiempo de Carrera
                 </h4>
                 <button
                   type="button"
                   onClick={() => setActiveTab('info')}
-                  className="text-xs text-[#869397] hover:text-white"
+                  className="text-xs text-pit-muted hover:text-pit-strong"
                 >
                   Volver
                 </button>
@@ -178,8 +178,8 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                     onClick={() => setExtraMinsInput(mins)}
                     className={`py-2 text-xs font-bold rounded border transition-colors ${
                       extraMinsInput === mins
-                        ? 'bg-[#06b6d4] text-[#003640] border-[#4cd7f6]'
-                        : 'bg-[#171f33] text-white border-[#2d3449] hover:bg-[#222a3d]'
+                        ? 'bg-pit-primary text-pit-on-primary border-pit-accent'
+                        : 'bg-pit-panel text-pit-strong border-pit-line-strong hover:bg-pit-raised'
                     }`}
                   >
                     +{mins} min
@@ -189,7 +189,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
 
               {/* Custom input */}
               <div>
-                <label className="text-xs text-[#869397] block mb-1">
+                <label className="text-xs text-pit-muted block mb-1">
                   O ingresar minutos manualmente:
                 </label>
                 <input
@@ -198,15 +198,15 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                   max={120}
                   value={extraMinsInput}
                   onChange={(e) => setExtraMinsInput(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                  className="w-full px-3 py-2 bg-[#131b2e] border border-[#2d3449] rounded text-white text-sm font-bold font-mono-telemetry focus:outline-none focus:border-[#4cd7f6]"
+                  className="w-full px-3 py-2 bg-pit-card border border-pit-line-strong rounded text-pit-strong text-sm font-bold font-mono-telemetry focus:outline-none focus:border-pit-accent"
                 />
               </div>
 
               {/* Toggle charge */}
-              <div className="flex items-center justify-between p-3 bg-[#131b2e] rounded-lg border border-[#222a3d]">
+              <div className="flex items-center justify-between p-3 bg-pit-card rounded-lg border border-pit-line">
                 <div className="text-xs">
-                  <span className="font-bold text-white block">Cobrar adicional</span>
-                  <span className="text-[#869397]">
+                  <span className="font-bold text-pit-strong block">Cobrar adicional</span>
+                  <span className="text-pit-muted">
                     {chargeExtra ? formatCurrency(extraMinsInput * 200) : 'Sin cargo adicional ($ 0)'}
                   </span>
                 </div>
@@ -214,7 +214,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                   type="checkbox"
                   checked={chargeExtra}
                   onChange={(e) => setChargeExtra(e.target.checked)}
-                  className="w-4 h-4 accent-[#06b6d4] cursor-pointer"
+                  className="w-4 h-4 accent-pit-primary cursor-pointer"
                 />
               </div>
 
@@ -222,14 +222,14 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('info')}
-                  className="flex-1 py-2 rounded-lg bg-[#222a3d] text-white text-xs font-semibold"
+                  className="flex-1 py-2 rounded-lg bg-pit-raised text-pit-strong text-xs font-semibold"
                 >
                   Cancelar
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmAddTime}
-                  className="flex-[2] py-2 rounded-lg bg-[#06b6d4] hover:bg-[#0891b2] text-[#003640] text-xs font-black uppercase tracking-wide"
+                  className="flex-[2] py-2 rounded-lg bg-pit-primary hover:bg-pit-primary-hover text-pit-on-primary text-xs font-black uppercase tracking-wide"
                 >
                   Confirmar +{extraMinsInput} min
                 </button>
@@ -239,22 +239,22 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
 
           {/* TAB: CANCEL / PAUSE OPTIONS */}
           {activeTab === 'cancel_menu' && (
-            <div className="p-4 bg-[#0b1326] border border-[#2d3449] rounded-xl space-y-4 animate-in fade-in">
+            <div className="p-4 bg-pit-page border border-pit-line-strong rounded-xl space-y-4 animate-in fade-in">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-[#f97316]" />
+                <h4 className="text-sm font-bold text-pit-strong flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-pit-hot" />
                   Opciones de Cancelación / Pausa
                 </h4>
                 <button
                   type="button"
                   onClick={() => setActiveTab('info')}
-                  className="text-xs text-[#869397] hover:text-white"
+                  className="text-xs text-pit-muted hover:text-pit-strong"
                 >
                   Volver
                 </button>
               </div>
 
-              <p className="text-xs text-[#869397]">
+              <p className="text-xs text-pit-muted">
                 Seleccioná qué querés hacer con el turno en curso:
               </p>
 
@@ -262,18 +262,18 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('save_pending')}
-                className="w-full p-3.5 bg-[#171f33] hover:bg-[#222a3d] border border-[#06b6d4]/40 hover:border-[#06b6d4] rounded-lg text-left transition-all group"
+                className="w-full p-3.5 bg-pit-panel hover:bg-pit-raised border border-pit-primary/40 hover:border-pit-primary rounded-lg text-left transition-all group"
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-bold text-[#4cd7f6] group-hover:underline flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-pit-accent group-hover:underline flex items-center gap-1.5">
                     <Bookmark className="w-3.5 h-3.5" />
                     (A) Guardar tiempo restante a nombre de cliente
                   </span>
-                  <span className="text-xs px-2 py-0.5 rounded bg-[#06b6d4]/20 text-[#4cd7f6] font-mono-telemetry font-bold">
+                  <span className="text-xs px-2 py-0.5 rounded bg-pit-primary/20 text-pit-accent font-mono-telemetry font-bold">
                     {remainingMinutesCeil} min restantes
                   </span>
                 </div>
-                <p className="text-[11px] text-[#869397]">
+                <p className="text-[11px] text-pit-muted">
                   El auto vuelve inmediatamente a "Disponible" y el tiempo no consumido se guarda en la sección <strong>Pendientes</strong> para reasignarlo después.
                 </p>
               </button>
@@ -282,7 +282,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
               <button
                 type="button"
                 onClick={onCancelDefinitive}
-                className="w-full p-3.5 bg-[#171f33] hover:bg-red-950/30 border border-[#ef4444]/40 hover:border-[#ef4444] rounded-lg text-left transition-all group"
+                className="w-full p-3.5 bg-pit-panel hover:bg-red-950/30 border border-pit-danger/40 hover:border-pit-danger rounded-lg text-left transition-all group"
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold text-red-400 group-hover:underline flex items-center gap-1.5">
@@ -293,7 +293,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                     {formatCurrency(rental.pricePaid)}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#869397]">
+                <p className="text-[11px] text-pit-muted">
                   Cierra la sesión de inmediato, libera el auto y registra el ingreso completo en Historial y Recaudación.
                 </p>
               </button>
@@ -302,23 +302,23 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
 
           {/* TAB: SAVE PENDING STEP */}
           {activeTab === 'save_pending' && (
-            <div className="p-4 bg-[#0b1326] border border-[#06b6d4]/50 rounded-xl space-y-4 animate-in fade-in">
+            <div className="p-4 bg-pit-page border border-pit-primary/50 rounded-xl space-y-4 animate-in fade-in">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Bookmark className="w-4 h-4 text-[#4cd7f6]" />
+                <h4 className="text-sm font-bold text-pit-strong flex items-center gap-2">
+                  <Bookmark className="w-4 h-4 text-pit-accent" />
                   Guardar en Pendientes
                 </h4>
                 <button
                   type="button"
                   onClick={() => setActiveTab('cancel_menu')}
-                  className="text-xs text-[#869397] hover:text-white"
+                  className="text-xs text-pit-muted hover:text-pit-strong"
                 >
                   Volver
                 </button>
               </div>
 
               <div>
-                <label className="text-xs text-[#869397] block mb-1">
+                <label className="text-xs text-pit-muted block mb-1">
                   Nombre del Cliente / Titular:
                 </label>
                 <input
@@ -326,19 +326,19 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                   required
                   value={clientNameForPending}
                   onChange={(e) => setClientNameForPending(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#131b2e] border border-[#2d3449] rounded text-white text-sm font-bold focus:outline-none focus:border-[#4cd7f6]"
+                  className="w-full px-3 py-2 bg-pit-card border border-pit-line-strong rounded text-pit-strong text-sm font-bold focus:outline-none focus:border-pit-accent"
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-[#131b2e] rounded-lg border border-[#222a3d]">
-                <span className="text-xs text-[#869397]">Tiempo a Guardar:</span>
-                <span className="text-base font-black text-[#4cd7f6] font-mono-telemetry">
+              <div className="flex items-center justify-between p-3 bg-pit-card rounded-lg border border-pit-line">
+                <span className="text-xs text-pit-muted">Tiempo a Guardar:</span>
+                <span className="text-base font-black text-pit-accent font-mono-telemetry">
                   {remainingMinutesCeil} minutos
                 </span>
               </div>
 
               <div>
-                <label className="text-xs text-[#869397] block mb-1">
+                <label className="text-xs text-pit-muted block mb-1">
                   Motivo / Observación:
                 </label>
                 <input
@@ -346,7 +346,7 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
                   placeholder="Ej: Interrupción por merienda / Vuelta más tarde"
-                  className="w-full px-3 py-2 bg-[#131b2e] border border-[#2d3449] rounded text-white text-xs focus:outline-none focus:border-[#4cd7f6]"
+                  className="w-full px-3 py-2 bg-pit-card border border-pit-line-strong rounded text-pit-strong text-xs focus:outline-none focus:border-pit-accent"
                 />
               </div>
 
@@ -354,14 +354,14 @@ export const ActiveRentalModal: React.FC<ActiveRentalModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('cancel_menu')}
-                  className="flex-1 py-2 rounded-lg bg-[#222a3d] text-white text-xs font-semibold"
+                  className="flex-1 py-2 rounded-lg bg-pit-raised text-pit-strong text-xs font-semibold"
                 >
                   Atrás
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmSavePending}
-                  className="flex-[2] py-2.5 rounded-lg bg-[#06b6d4] hover:bg-[#0891b2] text-[#003640] text-xs font-black uppercase tracking-wider"
+                  className="flex-[2] py-2.5 rounded-lg bg-pit-primary hover:bg-pit-primary-hover text-pit-on-primary text-xs font-black uppercase tracking-wider"
                 >
                   Confirmar y Guardar Saldo
                 </button>

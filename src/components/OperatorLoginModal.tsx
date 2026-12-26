@@ -56,24 +56,24 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b1326]/90 backdrop-blur-md animate-in fade-in">
-      <div className="w-full max-w-xl bg-[#131b2e] border border-[#2d3449] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-pit-page/90 backdrop-blur-md animate-in fade-in">
+      <div className="w-full max-w-xl bg-pit-card border border-pit-line-strong rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-6 bg-gradient-to-r from-[#171f33] to-[#131b2e] border-b border-[#222a3d] flex items-start justify-between">
+        <div className="p-6 bg-gradient-to-r from-pit-panel to-pit-card border-b border-pit-line flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#06b6d4] to-[#38bdf8] flex items-center justify-center text-slate-950 font-black shadow-lg shadow-cyan-500/20 shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-pit-primary to-pit-primary-glow flex items-center justify-center text-slate-950 font-black shadow-lg shadow-cyan-500/20 shrink-0">
               <UserCheck className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-black uppercase tracking-wider text-[#4cd7f6] font-mono-telemetry">
+                <span className="text-xs font-black uppercase tracking-wider text-pit-accent font-mono-telemetry">
                   APEX.RC • INICIO DE TURNO
                 </span>
               </div>
-              <h2 className="text-xl font-black text-white font-heading tracking-tight">
+              <h2 className="text-xl font-black text-pit-strong font-heading tracking-tight">
                 ¿Quién es el operador en mostrador?
               </h2>
-              <p className="text-xs text-[#869397] mt-0.5">
+              <p className="text-xs text-pit-muted mt-0.5">
                 Seleccioná tu perfil para asociar tus alquileres y turnos de la sesión.
               </p>
             </div>
@@ -84,7 +84,7 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-lg text-[#869397] hover:text-white hover:bg-[#222a3d] transition-colors"
+              className="p-2 rounded-lg text-pit-muted hover:text-pit-strong hover:bg-pit-raised transition-colors"
               title="Cerrar"
             >
               <X className="w-5 h-5" />
@@ -96,7 +96,7 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
         <div className="p-6 overflow-y-auto space-y-6 flex-1">
           {/* Operator Profiles Grid */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-[#dae2fd] block mb-3">
+            <label className="text-xs font-bold uppercase tracking-wider text-pit-body block mb-3">
               Perfiles Registrados ({operators.length})
             </label>
 
@@ -108,8 +108,8 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
                     key={opName}
                     className={`relative rounded-xl border p-4 transition-all group flex flex-col justify-between ${
                       isCurrent
-                        ? 'bg-[#06b6d4]/10 border-[#06b6d4] shadow-lg shadow-cyan-500/10'
-                        : 'bg-[#171f33] border-[#222a3d] hover:border-[#4cd7f6]/60 hover:bg-[#1a233a]'
+                        ? 'bg-pit-primary/10 border-pit-primary shadow-lg shadow-cyan-500/10'
+                        : 'bg-pit-panel border-pit-line hover:border-pit-accent/60 hover:bg-pit-panel-hover'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-3">
@@ -122,10 +122,10 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
                           {getInitials(opName)}
                         </div>
                         <div>
-                          <h4 className="text-sm font-bold text-white group-hover:text-[#4cd7f6] transition-colors">
+                          <h4 className="text-sm font-bold text-pit-strong group-hover:text-pit-accent transition-colors">
                             {opName}
                           </h4>
-                          <span className="text-[11px] text-[#869397] block">
+                          <span className="text-[11px] text-pit-muted block">
                             {isCurrent ? 'Sesión activa' : 'Operador listo'}
                           </span>
                         </div>
@@ -139,7 +139,7 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
                             e.stopPropagation();
                             setDeletingName(opName);
                           }}
-                          className="p-1.5 rounded-lg text-[#5d6878] hover:text-red-400 hover:bg-red-950/40 transition-colors"
+                          className="p-1.5 rounded-lg text-pit-faint hover:text-red-400 hover:bg-red-950/40 transition-colors"
                           title="Eliminar perfil"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -152,8 +152,8 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
                       onClick={() => onSelectOperator(opName)}
                       className={`w-full py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
                         isCurrent
-                          ? 'bg-[#06b6d4] text-[#003640] shadow'
-                          : 'bg-[#222a3d] hover:bg-[#06b6d4] hover:text-[#003640] text-white'
+                          ? 'bg-pit-primary text-pit-on-primary shadow'
+                          : 'bg-pit-raised hover:bg-pit-primary hover:text-pit-on-primary text-pit-strong'
                       }`}
                     >
                       {isCurrent ? (
@@ -175,29 +175,29 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
           </div>
 
           {/* Add New Operator Accordion / Section */}
-          <div className="pt-3 border-t border-[#222a3d]">
+          <div className="pt-3 border-t border-pit-line">
             {!showAddForm ? (
               <button
                 type="button"
                 onClick={() => setShowAddForm(true)}
-                className="w-full py-3 px-4 rounded-xl border border-dashed border-[#2d3449] hover:border-[#4cd7f6] bg-[#0b1326]/50 hover:bg-[#0b1326] text-[#dae2fd] text-xs font-bold flex items-center justify-center gap-2 transition-all group"
+                className="w-full py-3 px-4 rounded-xl border border-dashed border-pit-line-strong hover:border-pit-accent bg-pit-page/50 hover:bg-pit-page text-pit-body text-xs font-bold flex items-center justify-center gap-2 transition-all group"
               >
-                <div className="w-6 h-6 rounded-lg bg-[#222a3d] group-hover:bg-[#06b6d4] group-hover:text-[#003640] flex items-center justify-center transition-colors">
+                <div className="w-6 h-6 rounded-lg bg-pit-raised group-hover:bg-pit-primary group-hover:text-pit-on-primary flex items-center justify-center transition-colors">
                   <UserPlus className="w-3.5 h-3.5" />
                 </div>
                 <span>Agregar operador nuevo</span>
               </button>
             ) : (
-              <form onSubmit={handleAddSubmit} className="p-4 bg-[#0b1326] border border-[#2d3449] rounded-xl space-y-3">
+              <form onSubmit={handleAddSubmit} className="p-4 bg-pit-page border border-pit-line-strong rounded-xl space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#dae2fd] flex items-center gap-1.5">
-                    <UserPlus className="w-3.5 h-3.5 text-[#4cd7f6]" />
+                  <label className="text-xs font-bold uppercase tracking-wider text-pit-body flex items-center gap-1.5">
+                    <UserPlus className="w-3.5 h-3.5 text-pit-accent" />
                     Nombre del Nuevo Operador
                   </label>
                   <button
                     type="button"
                     onClick={() => setShowAddForm(false)}
-                    className="text-xs text-[#869397] hover:text-white"
+                    className="text-xs text-pit-muted hover:text-pit-strong"
                   >
                     Cancelar
                   </button>
@@ -210,20 +210,20 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
                   placeholder="Ej: Sofía L., Marcos P., etc."
                   value={newOperatorName}
                   onChange={(e) => setNewOperatorName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-[#171f33] border border-[#2d3449] rounded-lg text-white placeholder-[#5d6878] text-sm focus:outline-none focus:border-[#4cd7f6]"
+                  className="w-full px-3.5 py-2.5 bg-pit-panel border border-pit-line-strong rounded-lg text-pit-strong placeholder-pit-faint text-sm focus:outline-none focus:border-pit-accent"
                 />
 
                 <div className="flex gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setShowAddForm(false)}
-                    className="flex-1 py-2 rounded-lg bg-[#222a3d] text-white text-xs font-semibold"
+                    className="flex-1 py-2 rounded-lg bg-pit-raised text-pit-strong text-xs font-semibold"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
-                    className="flex-[2] py-2 rounded-lg bg-[#06b6d4] hover:bg-[#0891b2] text-[#003640] text-xs font-black uppercase tracking-wider shadow"
+                    className="flex-[2] py-2 rounded-lg bg-pit-primary hover:bg-pit-primary-hover text-pit-on-primary text-xs font-black uppercase tracking-wider shadow"
                   >
                     Agregar e Iniciar Turno
                   </button>
@@ -234,7 +234,7 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
         </div>
 
         {/* Footer info */}
-        <div className="p-4 bg-[#0b1326] border-t border-[#222a3d] flex items-center justify-between text-[11px] text-[#869397]">
+        <div className="p-4 bg-pit-page border-t border-pit-line flex items-center justify-between text-[11px] text-pit-muted">
           <span className="flex items-center gap-1.5">
             <Shield className="w-3.5 h-3.5 text-emerald-400" />
             Almacenamiento local 100% offline
@@ -246,13 +246,13 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
       {/* Delete Operator Confirmation Dialog */}
       {deletingName && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="w-full max-w-sm bg-[#171f33] border border-red-500/40 rounded-xl p-5 shadow-2xl space-y-4">
+          <div className="w-full max-w-sm bg-pit-panel border border-red-500/40 rounded-xl p-5 shadow-2xl space-y-4">
             <div className="w-10 h-10 rounded-xl bg-red-500/20 border border-red-500/30 flex items-center justify-center text-red-400 mx-auto">
               <Trash2 className="w-5 h-5" />
             </div>
             <div className="text-center">
-              <h3 className="text-sm font-bold text-white">¿Eliminar perfil de operador?</h3>
-              <p className="text-xs text-[#869397] mt-1">
+              <h3 className="text-sm font-bold text-pit-strong">¿Eliminar perfil de operador?</h3>
+              <p className="text-xs text-pit-muted mt-1">
                 ¿Confirmás quitar a <strong>{deletingName}</strong> de la lista de operadores?
               </p>
             </div>
@@ -260,7 +260,7 @@ export const OperatorLoginModal: React.FC<OperatorLoginModalProps> = ({
               <button
                 type="button"
                 onClick={() => setDeletingName(null)}
-                className="flex-1 py-2 rounded-lg bg-[#222a3d] text-white text-xs font-semibold"
+                className="flex-1 py-2 rounded-lg bg-pit-raised text-pit-strong text-xs font-semibold"
               >
                 Cancelar
               </button>

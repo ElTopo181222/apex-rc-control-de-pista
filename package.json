@@ -1,7 +1,7 @@
 {
   "name": "apex-rc-control-de-pista",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "main": "main.cjs",
   "scripts": {
@@ -26,6 +26,9 @@
     "vite": "^6.2.3"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "autoprefixer": "^10.4.21",
@@ -44,6 +47,8 @@
     "files": [
       "dist/**/*",
       "main.cjs",
+      "preload.cjs",
+      "backup.cjs",
       "icon.ico"
     ],
     "win": {

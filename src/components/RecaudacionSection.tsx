@@ -100,12 +100,12 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
   return (
     <div className="space-y-6">
       {/* Top Header & Day Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-[#131b2e] border border-[#222a3d] rounded-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-pit-card border border-pit-line rounded-xl">
         <div>
-          <span className="text-[10px] uppercase font-bold tracking-wider text-[#10b981] block">
+          <span className="text-[10px] uppercase font-bold tracking-wider text-pit-ok block">
             Caja Diaria & Facturación
           </span>
-          <h2 className="text-xl font-black text-white font-heading">
+          <h2 className="text-xl font-black text-pit-strong font-heading">
             Recaudación y Cierre de Caja
           </h2>
         </div>
@@ -115,15 +115,15 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
             type="button"
             onClick={handlePrevDay}
             disabled={currentIndex >= uniqueDates.length - 1}
-            className="p-2 rounded-lg bg-[#171f33] border border-[#2d3449] text-[#dae2fd] hover:text-white hover:bg-[#222a3d] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            className="p-2 rounded-lg bg-pit-panel border border-pit-line-strong text-pit-body hover:text-pit-strong hover:bg-pit-raised disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             title="Día Anterior"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-[#0b1326] border border-[#2d3449] rounded-lg">
-            <Calendar className="w-4 h-4 text-[#4cd7f6]" />
-            <span className="text-xs font-bold text-white capitalize">
+          <div className="flex items-center gap-2 px-3 py-1.5 bg-pit-page border border-pit-line-strong rounded-lg">
+            <Calendar className="w-4 h-4 text-pit-accent" />
+            <span className="text-xs font-bold text-pit-strong capitalize">
               {selectedDate === getTodayString() ? 'Hoy - ' : ''}
               {formatDateLabel(selectedDate)}
             </span>
@@ -133,7 +133,7 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
             type="button"
             onClick={handleNextDay}
             disabled={currentIndex <= 0}
-            className="p-2 rounded-lg bg-[#171f33] border border-[#2d3449] text-[#dae2fd] hover:text-white hover:bg-[#222a3d] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            className="p-2 rounded-lg bg-pit-panel border border-pit-line-strong text-pit-body hover:text-pit-strong hover:bg-pit-raised disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             title="Día Siguiente"
           >
             <ChevronRight className="w-4 h-4" />
@@ -143,7 +143,7 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
             <button
               type="button"
               onClick={() => setSelectedDate(getTodayString())}
-              className="px-2.5 py-1.5 text-xs font-bold bg-[#06b6d4]/20 text-[#4cd7f6] border border-[#4cd7f6]/40 rounded-lg hover:bg-[#06b6d4]/30 transition-colors"
+              className="px-2.5 py-1.5 text-xs font-bold bg-pit-primary/20 text-pit-accent border border-pit-accent/40 rounded-lg hover:bg-pit-primary/30 transition-colors"
             >
               Ir a Hoy
             </button>
@@ -152,9 +152,9 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
           <button
             type="button"
             onClick={handleExportCSV}
-            className="px-3 py-1.5 rounded-lg bg-[#222a3d] hover:bg-[#2d3449] text-white text-xs font-bold flex items-center gap-1.5 transition-colors border border-[#3d494c]"
+            className="px-3 py-1.5 rounded-lg bg-pit-raised hover:bg-pit-raised-hover text-pit-strong text-xs font-bold flex items-center gap-1.5 transition-colors border border-pit-line-bright"
           >
-            <Download className="w-3.5 h-3.5 text-[#4cd7f6]" />
+            <Download className="w-3.5 h-3.5 text-pit-accent" />
             Exportar CSV
           </button>
         </div>
@@ -163,76 +163,76 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
       {/* Big Highlighted Revenue Board */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Highlighted Total Box */}
-        <div className="p-5 bg-gradient-to-br from-[#06b6d4]/20 to-[#131b2e] border-2 border-[#4cd7f6]/50 rounded-xl shadow-lg shadow-cyan-500/10 flex flex-col justify-between">
+        <div className="p-5 bg-gradient-to-br from-pit-primary/20 to-pit-card border-2 border-pit-accent/50 rounded-xl shadow-lg shadow-cyan-500/10 flex flex-col justify-between">
           <div>
-            <span className="text-xs uppercase font-black tracking-widest text-[#4cd7f6] block mb-1">
+            <span className="text-xs uppercase font-black tracking-widest text-pit-accent block mb-1">
               RECAUDACIÓN TOTAL DEL DÍA
             </span>
-            <div className="text-4xl sm:text-4xl font-black text-white font-mono-telemetry tracking-tight">
+            <div className="text-4xl sm:text-4xl font-black text-pit-strong font-mono-telemetry tracking-tight">
               {formatCurrency(stats.totalRevenue)}
             </div>
           </div>
-          <div className="mt-3 text-[11px] text-[#869397] flex items-center gap-1.5">
+          <div className="mt-3 text-[11px] text-pit-muted flex items-center gap-1.5">
             <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
             Caja auditada en tiempo real
           </div>
         </div>
 
         {/* Alquileres Cobrados */}
-        <div className="p-5 bg-[#131b2e] border border-[#222a3d] rounded-xl flex flex-col justify-between">
-          <span className="text-xs uppercase font-bold text-[#869397] block">
+        <div className="p-5 bg-pit-card border border-pit-line rounded-xl flex flex-col justify-between">
+          <span className="text-xs uppercase font-bold text-pit-muted block">
             Alquileres Cobrados
           </span>
-          <div className="text-3xl font-black text-white font-mono-telemetry my-1">
+          <div className="text-3xl font-black text-pit-strong font-mono-telemetry my-1">
             {stats.totalCount}
-            <span className="text-sm font-medium text-[#869397] ml-2">carreras</span>
+            <span className="text-sm font-medium text-pit-muted ml-2">carreras</span>
           </div>
-          <span className="text-[11px] text-[#869397]">
+          <span className="text-[11px] text-pit-muted">
             Operaciones cerradas hoy
           </span>
         </div>
 
         {/* Ticket Promedio */}
-        <div className="p-5 bg-[#131b2e] border border-[#222a3d] rounded-xl flex flex-col justify-between">
-          <span className="text-xs uppercase font-bold text-[#869397] block">
+        <div className="p-5 bg-pit-card border border-pit-line rounded-xl flex flex-col justify-between">
+          <span className="text-xs uppercase font-bold text-pit-muted block">
             Ticket Promedio
           </span>
-          <div className="text-3xl font-black text-[#10b981] font-mono-telemetry my-1">
+          <div className="text-3xl font-black text-pit-ok font-mono-telemetry my-1">
             {formatCurrency(stats.averageTicket)}
           </div>
-          <span className="text-[11px] text-[#869397]">
+          <span className="text-[11px] text-pit-muted">
             Por turno de alquiler
           </span>
         </div>
 
         {/* Tiempo de Pista Vendido */}
-        <div className="p-5 bg-[#131b2e] border border-[#222a3d] rounded-xl flex flex-col justify-between">
-          <span className="text-xs uppercase font-bold text-[#869397] block">
+        <div className="p-5 bg-pit-card border border-pit-line rounded-xl flex flex-col justify-between">
+          <span className="text-xs uppercase font-bold text-pit-muted block">
             Tiempo de Pista Vendido
           </span>
-          <div className="text-3xl font-black text-[#f97316] font-mono-telemetry my-1">
+          <div className="text-3xl font-black text-pit-hot font-mono-telemetry my-1">
             {stats.totalHours}
-            <span className="text-sm font-medium text-[#869397] ml-2">horas</span>
+            <span className="text-sm font-medium text-pit-muted ml-2">horas</span>
           </div>
-          <span className="text-[11px] text-[#869397]">
+          <span className="text-[11px] text-pit-muted">
             Uso efectivo de la pista
           </span>
         </div>
       </div>
 
       {/* Desglose por Canales de Cobro */}
-      <div className="p-5 bg-[#131b2e] border border-[#222a3d] rounded-xl space-y-4">
+      <div className="p-5 bg-pit-card border border-pit-line rounded-xl space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+          <h3 className="text-sm font-bold text-pit-strong uppercase tracking-wider">
             Desglose de Caja por Método de Pago
           </h3>
-          <span className="text-xs text-[#869397]">
+          <span className="text-xs text-pit-muted">
             Distribución 100%
           </span>
         </div>
 
         {/* Visual Progress Bar */}
-        <div className="w-full h-3 bg-[#0b1326] rounded-full overflow-hidden flex">
+        <div className="w-full h-3 bg-pit-page rounded-full overflow-hidden flex">
           <div
             style={{ width: `${stats.cashPercent}%` }}
             className="bg-emerald-500 h-full transition-all"
@@ -240,7 +240,7 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
           />
           <div
             style={{ width: `${stats.mpPercent}%` }}
-            className="bg-[#06b6d4] h-full transition-all"
+            className="bg-pit-primary h-full transition-all"
             title={`Mercado Pago: ${stats.mpPercent}%`}
           />
           <div
@@ -253,9 +253,9 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
         {/* 3 Channel Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
           {/* Efectivo */}
-          <div className="p-3 bg-[#0b1326] border border-[#222a3d] rounded-lg">
+          <div className="p-3 bg-pit-page border border-pit-line rounded-lg">
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="text-[#869397] flex items-center gap-1.5 font-semibold">
+              <span className="text-pit-muted flex items-center gap-1.5 font-semibold">
                 <Banknote className="w-3.5 h-3.5 text-emerald-400" />
                 Efectivo en Gaveta
               </span>
@@ -263,31 +263,31 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
                 {stats.cashPercent}%
               </span>
             </div>
-            <div className="text-xl font-bold text-white font-mono-telemetry">
+            <div className="text-xl font-bold text-pit-strong font-mono-telemetry">
               {formatCurrency(stats.cashTotal)}
             </div>
           </div>
 
           {/* Mercado Pago */}
-          <div className="p-3 bg-[#0b1326] border border-[#222a3d] rounded-lg">
+          <div className="p-3 bg-pit-page border border-pit-line rounded-lg">
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="text-[#869397] flex items-center gap-1.5 font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-[#4cd7f6]" />
+              <span className="text-pit-muted flex items-center gap-1.5 font-semibold">
+                <Sparkles className="w-3.5 h-3.5 text-pit-accent" />
                 Mercado Pago / Transf.
               </span>
-              <span className="px-1.5 py-0.5 rounded bg-[#06b6d4]/20 text-[#4cd7f6] font-bold font-mono-telemetry text-[10px]">
+              <span className="px-1.5 py-0.5 rounded bg-pit-primary/20 text-pit-accent font-bold font-mono-telemetry text-[10px]">
                 {stats.mpPercent}%
               </span>
             </div>
-            <div className="text-xl font-bold text-white font-mono-telemetry">
+            <div className="text-xl font-bold text-pit-strong font-mono-telemetry">
               {formatCurrency(stats.mpTotal)}
             </div>
           </div>
 
           {/* Tarjeta Débito / Crédito */}
-          <div className="p-3 bg-[#0b1326] border border-[#222a3d] rounded-lg">
+          <div className="p-3 bg-pit-page border border-pit-line rounded-lg">
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="text-[#869397] flex items-center gap-1.5 font-semibold">
+              <span className="text-pit-muted flex items-center gap-1.5 font-semibold">
                 <CreditCard className="w-3.5 h-3.5 text-purple-400" />
                 Débito / Crédito (POS)
               </span>
@@ -295,7 +295,7 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
                 {stats.cardPercent}%
               </span>
             </div>
-            <div className="text-xl font-bold text-white font-mono-telemetry">
+            <div className="text-xl font-bold text-pit-strong font-mono-telemetry">
               {formatCurrency(stats.cardTotal)}
             </div>
           </div>
@@ -303,12 +303,12 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
       </div>
 
       {/* Table of Closed Rentals */}
-      <div className="bg-[#131b2e] border border-[#222a3d] rounded-xl overflow-hidden shadow-lg">
-        <div className="p-4 border-b border-[#222a3d] bg-[#171f33] flex items-center justify-between">
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+      <div className="bg-pit-card border border-pit-line rounded-xl overflow-hidden shadow-lg">
+        <div className="p-4 border-b border-pit-line bg-pit-panel flex items-center justify-between">
+          <h3 className="text-sm font-bold text-pit-strong uppercase tracking-wider">
             Detalle de Alquileres Facturados ({dayRentals.length} registros)
           </h3>
-          <span className="text-xs text-[#869397]">
+          <span className="text-xs text-pit-muted">
             {formatDateLabel(selectedDate)}
           </span>
         </div>
@@ -316,7 +316,7 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#222a3d] bg-[#171f33]/80 text-[11px] font-bold text-[#869397] uppercase tracking-wider">
+              <tr className="border-b border-pit-line bg-pit-panel/80 text-[11px] font-bold text-pit-muted uppercase tracking-wider">
                 <th className="py-3 px-4">Hora</th>
                 <th className="py-3 px-4">Auto Asignado</th>
                 <th className="py-3 px-4">Piloto / Cliente</th>
@@ -325,39 +325,39 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
                 <th className="py-3 px-4 text-right">Monto Cobrado</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#222a3d] text-xs">
+            <tbody className="divide-y divide-pit-line text-xs">
               {dayRentals.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-[#869397]">
+                  <td colSpan={6} className="py-8 text-center text-pit-muted">
                     No se han registrado alquileres cerrados en esta fecha todavía.
                   </td>
                 </tr>
               ) : (
                 dayRentals.map((rental) => (
-                  <tr key={rental.id} className="hover:bg-[#171f33]/70 transition-colors">
-                    <td className="py-3 px-4 font-mono-telemetry font-bold text-white whitespace-nowrap">
+                  <tr key={rental.id} className="hover:bg-pit-panel/70 transition-colors">
+                    <td className="py-3 px-4 font-mono-telemetry font-bold text-pit-strong whitespace-nowrap">
                       {formatTimeHours(rental.startTime)} hs
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-2">
-                        <span className="px-1.5 py-0.5 rounded bg-[#06b6d4]/20 text-[#4cd7f6] font-mono-telemetry font-black text-[11px]">
+                        <span className="px-1.5 py-0.5 rounded bg-pit-primary/20 text-pit-accent font-mono-telemetry font-black text-[11px]">
                           {rental.carNumber}
                         </span>
-                        <span className="font-bold text-white">{rental.carName}</span>
+                        <span className="font-bold text-pit-strong">{rental.carName}</span>
                       </div>
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <span className="font-semibold text-[#dae2fd]">{rental.clientName}</span>
+                      <span className="font-semibold text-pit-body">{rental.clientName}</span>
                     </td>
-                    <td className="py-3 px-4 text-center font-mono-telemetry font-bold text-white whitespace-nowrap">
+                    <td className="py-3 px-4 text-center font-mono-telemetry font-bold text-pit-strong whitespace-nowrap">
                       {rental.minutesRented} min
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <span className="px-2 py-0.5 rounded bg-[#222a3d] text-[#dae2fd] text-[11px] font-semibold">
+                      <span className="px-2 py-0.5 rounded bg-pit-raised text-pit-body text-[11px] font-semibold">
                         {rental.paymentMethod}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono-telemetry font-black text-[#10b981] whitespace-nowrap text-sm">
+                    <td className="py-3 px-4 text-right font-mono-telemetry font-black text-pit-ok whitespace-nowrap text-sm">
                       {formatCurrency(rental.pricePaid)}
                     </td>
                   </tr>
@@ -366,17 +366,17 @@ export const RecaudacionSection: React.FC<RecaudacionSectionProps> = ({ history 
             </tbody>
             {dayRentals.length > 0 && (
               <tfoot>
-                <tr className="bg-[#171f33] border-t-2 border-[#2d3449] font-bold text-sm">
-                  <td colSpan={3} className="py-4 px-4 text-white uppercase tracking-wider">
+                <tr className="bg-pit-panel border-t-2 border-pit-line-strong font-bold text-sm">
+                  <td colSpan={3} className="py-4 px-4 text-pit-strong uppercase tracking-wider">
                     TOTAL GENERAL DEL DÍA
                   </td>
-                  <td className="py-4 px-4 text-center text-white font-mono-telemetry">
+                  <td className="py-4 px-4 text-center text-pit-strong font-mono-telemetry">
                     {dayRentals.reduce((sum, r) => sum + r.minutesRented, 0)} min
                   </td>
-                  <td className="py-4 px-4 text-[#869397] text-xs">
+                  <td className="py-4 px-4 text-pit-muted text-xs">
                     {dayRentals.length} comprobantes
                   </td>
-                  <td className="py-4 px-4 text-right text-xl font-black text-[#10b981] font-mono-telemetry">
+                  <td className="py-4 px-4 text-right text-xl font-black text-pit-ok font-mono-telemetry">
                     {formatCurrency(stats.totalRevenue)}
                   </td>
                 </tr>
